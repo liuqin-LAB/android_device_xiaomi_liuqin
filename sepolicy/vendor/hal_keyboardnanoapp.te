@@ -1,0 +1,33 @@
+# Copyright (C) 2026 The LineageOS Project
+#
+# SPDX-License-Identifier: Apache-2.0
+
+hal_attribute(keyboardnanoapp)
+
+# Lineage declares the shared accessories domain after the device policy.
+binder_use(hal_lineage_accessories_default)
+add_service(hal_lineage_accessories_default, hal_keyboardnanoapp_service)
+allow hal_keyboardnanoapp_client hal_keyboardnanoapp_service:service_manager find;
+
+binder_call(hal_keyboardnanoapp_client, hal_lineage_accessories_default)
+binder_call(hal_lineage_accessories_default, hal_keyboardnanoapp_client)
+
+build_test_only(`
+neverallow {
+    domain
+    -hal_keyboardnanoapp_client
+    -hal_lineage_accessories_default
+    -atrace
+    -shell
+    -system_app
+    -traceur_app
+} hal_keyboardnanoapp_service:service_manager find;
+')
+
+userdebug_or_eng(`
+hal_client_domain(shell, hal_keyboardnanoapp)
+')
+
+allow hal_lineage_accessories_default vendor_nanosic_device:chr_file rw_file_perms;
+allowxperm hal_lineage_accessories_default vendor_nanosic_device:chr_file ioctl { 0x4e01 0x4e02 };
+allow hal_lineage_accessories_default fwk_sensor_service:service_manager find;

@@ -1,0 +1,96 @@
+//
+// Copyright (C) 2026 The LineageOS Project
+//
+// SPDX-License-Identifier: Apache-2.0
+//
+
+aidl_interface {
+    name: "vendor.xiaomi.hardware.keyboardnanoapp_aidl",
+    owner: "xiaomi",
+    vendor_available: true,
+    srcs: ["interfaces/vendor/xiaomi/hardware/keyboardnanoapp_aidl/*.aidl"],
+    local_include_dir: "interfaces",
+    stability: "vintf",
+    frozen: true,
+    versions_with_info: [
+        {
+            version: "1",
+            imports: [],
+        },
+    ],
+    backend: {
+        cpp: {
+            enabled: false,
+        },
+        java: {
+            sdk_version: "module_current",
+        },
+        ndk: {
+            enabled: true,
+        },
+    },
+}
+
+cc_library_static {
+    name: "libliuqin_keyboard",
+    defaults: ["vendor.lineage.accessories-support-ndk-defaults"],
+    vendor: true,
+    header_libs: ["generated_kernel_headers"],
+    export_include_dirs: ["."],
+    srcs: [
+        "CoverState.cpp",
+        "Keyboard.cpp",
+        "KeyboardNanoapp.cpp",
+        "NanoappDevice.cpp",
+        "PadSensor.cpp",
+        "Protocol.cpp",
+    ],
+    shared_libs: [
+        "android.frameworks.sensorservice-V1-ndk",
+        "android.hardware.sensors-V3-ndk",
+        "libbase",
+        "libbinder_ndk",
+        "liblog",
+        "vendor.xiaomi.hardware.keyboardnanoapp_aidl-V1-ndk",
+    ],
+    cflags: [
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+    ],
+}
+
+cc_binary {
+    name: "vendor.lineage.keyboard-client.liuqin",
+    relative_install_path: "hw",
+    proprietary: true,
+    srcs: [
+        "Protocol.cpp",
+        "keyboard_client.cpp",
+    ],
+    shared_libs: [
+        "libbase",
+        "libbinder_ndk",
+        "liblog",
+        "vendor.xiaomi.hardware.keyboardnanoapp_aidl-V1-ndk",
+    ],
+    cflags: [
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+    ],
+}
+
+cc_test_host {
+    name: "liuqin_keyboard_test",
+    srcs: [
+        "CoverState.cpp",
+        "KeyboardTest.cpp",
+        "Protocol.cpp",
+    ],
+    cflags: [
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+    ],
+}

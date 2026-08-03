@@ -58,6 +58,13 @@ PRODUCT_COPY_FILES += \
     vendor/xiaomi/liuqin/proprietary/vendor/firmware/novatek_nt36532_m81_fw_csot.bin:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/firmware/novatek_nt36532_m81_fw_csot.bin \
     vendor/xiaomi/liuqin/proprietary/vendor/firmware/novatek_nt36532_m81_fw_tm.bin:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/firmware/novatek_nt36532_m81_fw_tm.bin
 
+# Accessories and device parts
+PRODUCT_PACKAGES += \
+    LiuqinParts \
+    vendor.lineage.accessories-service.liuqin
+
+PRODUCT_PACKAGES_DEBUG += vendor.lineage.keyboard-client.liuqin
+
 # Touchpad configuration
 PRODUCT_COPY_FILES += \
     $(call find-copy-subdir-files,*,$(LOCAL_PATH)/configs/keyboards/,$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/input/keyboards/)

@@ -1,0 +1,24 @@
+/*
+ * Copyright (C) 2026 The LineageOS Project
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+cc_binary {
+    name: "vendor.lineage.accessories-service.liuqin",
+    defaults: ["vendor.lineage.accessories-support-ndk-defaults"],
+    vendor: true,
+    relative_install_path: "hw",
+    init_rc: ["vendor.lineage.accessories-service.liuqin.rc"],
+    vintf_fragments: ["vendor.lineage.accessories-service.liuqin.xml"],
+    srcs: ["service.cpp"],
+    static_libs: ["libliuqin_keyboard"],
+    shared_libs: [
+        "android.frameworks.sensorservice-V1-ndk",
+        "android.hardware.sensors-V3-ndk",
+        "libbase",
+        "libbinder_ndk",
+        "liblog",
+        "vendor.xiaomi.hardware.keyboardnanoapp_aidl-V1-ndk",
+    ],
+    cflags: ["-Wall", "-Wextra", "-Werror"],
+}
