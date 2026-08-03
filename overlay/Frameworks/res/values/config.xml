@@ -11,9 +11,14 @@
     <bool name="config_device_wfc_ims_available">false</bool>
     <bool name="config_dozeAlwaysOnDisplayAvailable">false</bool>
     <bool name="config_dozeAlwaysOnEnabled">false</bool>
+    <bool name="config_dozePickupGestureEnabled">false</bool>
+    <bool name="config_dozePulsePickup">false</bool>
+    <bool name="config_supportDoubleTapWake">false</bool>
+    <string name="config_dozeDoubleTapSensorType" translatable="false"></string>
     <bool name="config_enableBurnInProtection">false</bool>
     <bool name="config_enableMultiUserUI">true</bool>
     <bool name="config_lidControlsSleep">true</bool>
+    <string name="config_dozeTapSensorType" translatable="false"></string>
     <bool name="config_mobile_data_capable">false</bool>
     <bool name="config_showNavigationBar">true</bool>
     <bool name="config_sms_capable">false</bool>

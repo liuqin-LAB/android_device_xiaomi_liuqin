@@ -1,6 +1,7 @@
 # Keyboard cover
 genfscon sysfs /devices/virtual/nanodev/nanodev0 u:object_r:vendor_sysfs_nanosic:s0
 
+genfscon sysfs /devices/virtual/touch/touch_dev/gesture_pen_tap_enabled u:object_r:vendor_sysfs_sensors:s0
 genfscon sysfs /devices/virtual/touch/touch_dev/stylus_connection u:object_r:vendor_sysfs_sensors:s0
 
 genfscon sysfs /class/qcom-battery/reverse_chg_state u:object_r:vendor_sysfs_pen_charger:s0

@@ -15,8 +15,12 @@ import org.lineageos.liuqinparts.keyboard.KeyboardController
 import org.lineageos.liuqinparts.settings.LegacySettingsMigrator
 import org.lineageos.liuqinparts.stylus.StylusController
 import org.lineageos.liuqinparts.stylus.StylusDeviceListener
+import org.lineageos.liuqinparts.touch.PenTapObserver
+import org.lineageos.liuqinparts.touch.WakeGestureSettingsController
 
 class PartsService : Service() {
+    private lateinit var penTap: PenTapObserver
+    private lateinit var wake: WakeGestureSettingsController
     private lateinit var stylus: StylusController
     private lateinit var stylusDevices: StylusDeviceListener
     private lateinit var accessories: AccessoryObserver
@@ -26,6 +30,8 @@ class PartsService : Service() {
         super.onCreate()
         LegacySettingsMigrator.clear(this)
         val handler = Handler(Looper.getMainLooper())
+        penTap = PenTapObserver(this, handler)
+        wake = WakeGestureSettingsController(this, handler).also { it.start() }
         keyboard = KeyboardController(this, handler).also { it.start() }
         stylus = StylusController(this, handler).also { it.start() }
         stylusDevices = StylusDeviceListener(this, handler)
@@ -36,6 +42,8 @@ class PartsService : Service() {
                 AccessoryObserver.PEN -> {
                     val enabled = status == AccessoryStatus.ENABLED
                     if (enabled) stylusDevices.start() else stylusDevices.close()
+                    penTap.setEnabled(enabled)
+                    wake.setPenEnabled(enabled)
                     stylus.setPenAddress(
                         info?.dataLinkInfo?.takeIf { it.type == DataLinkType.BLUETOOTH_LE }?.id
                     )
@@ -53,6 +61,8 @@ class PartsService : Service() {
         stylusDevices.close()
         stylus.close()
         keyboard.close()
+        wake.close()
+        penTap.setEnabled(false)
         super.onDestroy()
     }
 }

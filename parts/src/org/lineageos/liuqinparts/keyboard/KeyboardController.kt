@@ -14,12 +14,13 @@ import android.os.IBinder
 import android.os.PowerManager
 import android.os.RemoteException
 import android.os.ServiceManager
+import android.os.SystemClock
 import android.util.Log
 import lineageos.accessories.AccessoryStatus
 import vendor.xiaomi.hardware.keyboardnanoapp_aidl.IKeyboardNanoapp_aidl
 import vendor.xiaomi.hardware.keyboardnanoapp_aidl.INanoappCallback_aidl
 
-/** Keeps the cover awake briefly after screen-on. */
+/** Handles display wake events and keeps the cover awake briefly after screen-on. */
 class KeyboardController(context: Context, handler: Handler) : AutoCloseable {
     private val context = context.applicationContext
     private val handler = Handler(handler.looper)
@@ -32,6 +33,7 @@ class KeyboardController(context: Context, handler: Handler) : AutoCloseable {
     private var started = false
     private var connection: TransportConnection? = null
     private var enabled = false
+    private var pendingAttachWake = false
 
     private val reconnect = Runnable { connect() }
     private val stopAwakeRunnable = Runnable { stopAwake() }
@@ -50,7 +52,9 @@ class KeyboardController(context: Context, handler: Handler) : AutoCloseable {
         private val binder = client.asBinder()
         private val callback =
             object : INanoappCallback_aidl.Stub() {
-                override fun dataReceive_aidl(buf: ByteArray) = Unit
+                override fun dataReceive_aidl(buf: ByteArray) {
+                    handler.post { if (connection === this@TransportConnection) onData(buf) }
+                }
 
                 override fun errorReceive_aidl(errorCode: Int) {
                     handler.post {
@@ -158,6 +162,7 @@ class KeyboardController(context: Context, handler: Handler) : AutoCloseable {
         val value = status == AccessoryStatus.ENABLED
         if (enabled == value) return
         enabled = value
+        pendingAttachWake = value
         if (enabled) stayAwake() else stopAwake()
     }
 
@@ -174,6 +179,30 @@ class KeyboardController(context: Context, handler: Handler) : AutoCloseable {
         handler.removeCallbacks(keepAwake)
         handler.removeCallbacks(stopAwakeRunnable)
         if (wakeLock?.isHeld == true) wakeLock.release()
+    }
+
+    private fun onData(buffer: ByteArray) {
+        if (!enabled) return
+        val payload = KeyboardProtocol.unwrap(buffer) ?: return
+        if (pendingAttachWake) {
+            // Only the first Hall report after attachment may wake the tablet.
+            KeyboardProtocol.parseCoverOpen(payload)?.let { open ->
+                pendingAttachWake = false
+                if (open) wakeDisplay("Liuqin keyboard attached", PowerManager.WAKE_REASON_UNKNOWN)
+                return
+            }
+        }
+        if (KeyboardProtocol.parseNfcTouched(payload) == true && power?.isInteractive == false) {
+            wakeDisplay("Liuqin keyboard NFC touch", PowerManager.WAKE_REASON_GESTURE)
+        }
+    }
+
+    private fun wakeDisplay(details: String, wakeReason: Int) {
+        try {
+            power?.wakeUp(SystemClock.uptimeMillis(), wakeReason, details)
+        } catch (exception: RuntimeException) {
+            Log.w(TAG, "Could not wake the display ($details)", exception)
+        }
     }
 
     companion object {

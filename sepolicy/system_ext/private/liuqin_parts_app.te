@@ -12,3 +12,12 @@ allow liuqin_parts_app system_app_data_file:file create_file_perms;
 
 allow liuqin_parts_app app_api_service:service_manager find;
 allow liuqin_parts_app lineage_accessories_service:service_manager find;
+
+# The appdomain neverallow forbids write and append on this socket.
+allow liuqin_parts_app self:netlink_kobject_uevent_socket {
+    bind
+    create
+    getopt
+    read
+    setopt
+};

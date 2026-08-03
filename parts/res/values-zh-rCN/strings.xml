@@ -5,4 +5,19 @@
 -->
 <resources>
     <string name="app_name">平板电脑设置</string>
+    <string name="double_tap_title">点按平板电脑两次即显示</string>
+    <string name="double_tap_summary">点按两次屏幕即可查看时间、通知和其他信息。</string>
+    <string name="pickup_title">拿起平板电脑即显示</string>
+    <string name="pickup_summary">拿起平板电脑即可查看时间、通知和其他信息。</string>
+    <string name="pen_wake_title">手写笔点按</string>
+    <string name="pen_tap_enabled">启用“手写笔点按”快捷方式</string>
+    <string name="pen_wake_summary">屏幕关闭时，用手写笔点按屏幕即可亮屏或打开应用。</string>
+    <string name="pen_action_category">用手写笔点按时</string>
+    <string name="pen_action_wake">亮屏</string>
+    <string name="pen_action_open_app">打开应用</string>
+    <string name="pen_choose_app">选择应用</string>
+    <string name="pen_choose_app_summary">从已安装应用的列表中选择</string>
+    <string name="gesture_on">已开启</string>
+    <string name="gesture_off">已关闭</string>
+    <string name="unavailable">不可用</string>
 </resources>

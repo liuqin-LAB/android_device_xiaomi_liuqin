@@ -1,5 +1,13 @@
 The LiuqinParts source code is licensed under the Apache License, Version 2.0.
 
+The tablet gesture animations in res/raw adapt the tap and lift illustrations
+from the LineageOS Pixel Tablet Settings overlay. The liuqin adaptations add
+Material color roles, a stylus, and a selectable application outcome.
+Copyright (c) 2014, The Android Open Source Project
+Licensed under the Apache License, Version 2.0.
+
+https://github.com/LineageOS/android_device_google_tangorpro/tree/3b616c2483d623cbfe4418b6a22aadea9276531e/overlay/SettingsGoogleTangorproOverlay/res/raw
+
 The Stylus Note icon in res/drawable is derived from
 Google Material Symbols. Material Symbols are licensed under the Apache
 License, Version 2.0.

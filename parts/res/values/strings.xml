@@ -5,4 +5,20 @@
 -->
 <resources>
     <string name="app_name">Tablet settings</string>
+    <string name="double_tap_title">Double-tap to check tablet</string>
+    <string name="double_tap_summary">To check time, notifications, and other info, double-tap your screen.</string>
+    <string name="pickup_title">Lift to check tablet</string>
+    <string name="pickup_summary">To check time, notifications, and other info, pick up your tablet.</string>
+    <string name="pen_wake_title">Stylus tap</string>
+    <string name="pen_tap_enabled">Use stylus tap</string>
+    <string name="pen_wake_summary">When the screen is off, tap it with your stylus to wake your tablet or open an app.</string>
+    <string name="pen_action_category">When you tap with your stylus</string>
+    <string name="pen_action_wake">Wake screen</string>
+    <string name="pen_action_open_app">Open app</string>
+    <string name="pen_choose_app">Choose an app</string>
+    <string name="pen_choose_app_summary">Choose from a list of installed apps</string>
+    <string name="gesture_on">On</string>
+    <string name="gesture_off">Off</string>
+    <string name="gesture_action_summary" translatable="false">%1$s / %2$s</string>
+    <string name="unavailable">Unavailable</string>
 </resources>

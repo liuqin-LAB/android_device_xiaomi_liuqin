@@ -14,6 +14,8 @@ android_app {
     privapp_allowlist: "privapp-permissions-org.lineageos.liuqinparts.xml",
     libs: ["framework-bluetooth.stubs.module_lib"],
     static_libs: [
+        "SettingsLibTile",
+        "androidx.preference_preference",
         "org.lineageos.platform.internal",
         "vendor.lineage.hardware.pencharger-V1-java",
         "vendor.xiaomi.hardware.keyboardnanoapp_aidl-V1-java",

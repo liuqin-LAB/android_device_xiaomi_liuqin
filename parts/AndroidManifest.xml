@@ -9,6 +9,7 @@
     android:sharedUserId="android.uid.system">
     <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS" />
     <uses-permission android:name="android.permission.WRITE_SETTINGS" />
+    <uses-permission android:name="android.permission.DEVICE_POWER" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
@@ -33,5 +34,79 @@
             android:name=".PartsService"
             android:exported="false"
             android:singleUser="true" />
+        <activity
+            android:name=".GestureActivity"
+            android:exported="false" />
+        <activity
+            android:name=".PenAppPickerActivity"
+            android:exported="false"
+            android:label="@string/pen_action_open_app" />
+        <activity-alias
+            android:name=".DoubleTapActivity"
+            android:targetActivity=".GestureActivity"
+            android:exported="true"
+            android:label="@string/double_tap_title">
+            <intent-filter>
+                <action android:name="com.android.settings.action.IA_SETTINGS" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <meta-data
+                android:name="com.android.settings.category"
+                android:value="com.android.settings.category.ia.gestures" />
+            <meta-data
+                android:name="com.android.settings.order"
+                android:value="-120" />
+            <meta-data
+                android:name="com.android.settings.summary_uri"
+                android:value="content://org.lineageos.liuqinparts/getDynamicSummary/gesture_wakeup_option" />
+        </activity-alias>
+        <activity-alias
+            android:name=".PickupActivity"
+            android:targetActivity=".GestureActivity"
+            android:exported="true"
+            android:label="@string/pickup_title">
+            <intent-filter>
+                <action android:name="com.android.settings.action.IA_SETTINGS" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <meta-data
+                android:name="com.android.settings.category"
+                android:value="com.android.settings.category.ia.gestures" />
+            <meta-data
+                android:name="com.android.settings.order"
+                android:value="-119" />
+            <meta-data
+                android:name="com.android.settings.summary_uri"
+                android:value="content://org.lineageos.liuqinparts/getDynamicSummary/pick_up_gesture_wakeup_mode" />
+        </activity-alias>
+        <activity-alias
+            android:name=".PenWakeActivity"
+            android:targetActivity=".GestureActivity"
+            android:exported="true"
+            android:label="@string/pen_wake_title">
+            <intent-filter>
+                <action android:name="com.android.settings.action.IA_SETTINGS" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <meta-data
+                android:name="com.android.settings.category"
+                android:value="com.android.settings.category.ia.gestures" />
+            <meta-data
+                android:name="com.android.settings.order"
+                android:value="-118" />
+            <meta-data
+                android:name="com.android.settings.summary_uri"
+                android:value="content://org.lineageos.liuqinparts/getDynamicSummary/stylus_tap_to_wake" />
+        </activity-alias>
+        <provider
+            android:name=".ConfigPanelSearchIndexablesProvider"
+            android:authorities="org.lineageos.liuqinparts"
+            android:exported="true"
+            android:grantUriPermissions="true"
+            android:permission="android.permission.READ_SEARCH_INDEXABLES">
+            <intent-filter>
+                <action android:name="android.content.action.SEARCH_INDEXABLES_PROVIDER" />
+            </intent-filter>
+        </provider>
     </application>
 </manifest>

@@ -66,6 +66,9 @@ PRODUCT_PACKAGES += \
 
 PRODUCT_PACKAGES_DEBUG += vendor.lineage.keyboard-client.liuqin
 
+PRODUCT_COPY_FILES += \
+    $(call find-copy-subdir-files,*,$(LOCAL_PATH)/configs/idc/,$(TARGET_COPY_OUT_SYSTEM_EXT)/usr/idc/)
+
 # Touchpad configuration
 PRODUCT_COPY_FILES += \
     $(call find-copy-subdir-files,*,$(LOCAL_PATH)/configs/keyboards/,$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/input/keyboards/)
