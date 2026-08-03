@@ -61,7 +61,8 @@ PRODUCT_COPY_FILES += \
 # Accessories and device parts
 PRODUCT_PACKAGES += \
     LiuqinParts \
-    vendor.lineage.accessories-service.liuqin
+    vendor.lineage.accessories-service.liuqin \
+    vendor.lineage.pencharger-service.liuqin
 
 PRODUCT_PACKAGES_DEBUG += vendor.lineage.keyboard-client.liuqin
 

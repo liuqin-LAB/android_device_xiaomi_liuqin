@@ -40,7 +40,7 @@ internal class AccessoryObserver(
             if (closed) return@post
             try {
                 val id = accessory.accessoryInfo.id
-                if (id != KEYBOARD) return@post
+                if (id != KEYBOARD && id != PEN) return@post
                 val listener = Listener(id, accessory)
                 accessory.registerCallback(listener)
                 listeners.put(id, listener)?.unregister()
@@ -87,5 +87,6 @@ internal class AccessoryObserver(
     companion object {
         private const val TAG = "LiuqinAccessories"
         const val KEYBOARD = "keyboard:internal:1"
+        const val PEN = "active_pen:internal:1"
     }
 }

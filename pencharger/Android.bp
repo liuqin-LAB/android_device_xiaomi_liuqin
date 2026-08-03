@@ -1,0 +1,44 @@
+// Copyright (C) 2026 The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+
+aidl_interface {
+    name: "vendor.lineage.hardware.pencharger",
+    owner: "lineage",
+    vendor_available: true,
+    srcs: ["interfaces/vendor/lineage/hardware/pencharger/*.aidl"],
+    local_include_dir: "interfaces",
+    stability: "vintf",
+    frozen: true,
+    versions_with_info: [
+        {
+            version: "1",
+            imports: [],
+        },
+    ],
+    backend: {
+        cpp: {
+            enabled: false,
+        },
+        java: {
+            sdk_version: "module_current",
+        },
+        ndk: {
+            enabled: true,
+        },
+    },
+}
+
+cc_binary {
+    name: "vendor.lineage.pencharger-service.liuqin",
+    proprietary: true,
+    relative_install_path: "hw",
+    init_rc: ["vendor.lineage.pencharger-service.liuqin.rc"],
+    vintf_fragments: ["vendor.lineage.pencharger-service.liuqin.xml"],
+    srcs: ["service.cpp"],
+    shared_libs: [
+        "libbase",
+        "libbinder_ndk",
+        "vendor.lineage.hardware.pencharger-V1-ndk",
+    ],
+    cflags: ["-Wall", "-Wextra", "-Werror"],
+}

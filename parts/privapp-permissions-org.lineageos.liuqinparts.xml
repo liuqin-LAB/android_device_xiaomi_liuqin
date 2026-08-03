@@ -6,5 +6,6 @@
 <permissions>
     <privapp-permissions package="org.lineageos.liuqinparts">
         <permission name="android.permission.WRITE_SECURE_SETTINGS" />
+        <permission name="android.permission.BLUETOOTH_CONNECT" />
     </privapp-permissions>
 </permissions>

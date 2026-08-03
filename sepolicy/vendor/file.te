@@ -4,3 +4,7 @@
 
 type vendor_sysfs_nanosic, fs_type, sysfs_type;
 type vendor_sysfs_kbd_backlight, fs_type, sysfs_type;
+type vendor_sysfs_pen_charger, fs_type, sysfs_type;
+type vendor_sysfs_pen_chg_mode, fs_type, sysfs_type;
+
+type vendor_liuqin_accessories_data_file, file_type, data_file_type;

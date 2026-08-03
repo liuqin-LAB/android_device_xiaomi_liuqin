@@ -1,0 +1,11 @@
+# Copyright (C) 2026 The LineageOS Project
+#
+# SPDX-License-Identifier: Apache-2.0
+
+allow hal_lineage_accessories_default self:netlink_kobject_uevent_socket create_socket_perms_no_ioctl;
+allow hal_lineage_accessories_default vendor_sysfs_battery_supply:dir search;
+allow hal_lineage_accessories_default vendor_sysfs_pen_charger:file { getattr open read };
+
+# Remember only the last confirmed BLE identity across HAL restarts.
+allow hal_lineage_accessories_default vendor_liuqin_accessories_data_file:dir { add_name search write };
+allow hal_lineage_accessories_default vendor_liuqin_accessories_data_file:file { create getattr open read write unlink };

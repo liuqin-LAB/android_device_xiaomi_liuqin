@@ -1,1 +1,2 @@
+vendor.lineage.hardware.pencharger.IPenCharger/default u:object_r:hal_pencharger_service:s0
 vendor.xiaomi.hardware.keyboardnanoapp_aidl.IKeyboardNanoapp_aidl/default u:object_r:hal_keyboardnanoapp_service:s0

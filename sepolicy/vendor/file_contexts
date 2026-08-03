@@ -6,3 +6,8 @@
 /dev/nanodev0 u:object_r:vendor_nanosic_device:s0
 /sys/devices/0006:15D9:00A3\.[0-9A-F]+/leds/xiaomi::kbd_backlight/(max_)?brightness u:object_r:vendor_sysfs_kbd_backlight:s0
 /(vendor|system/vendor)/bin/hw/vendor\.lineage\.accessories-service\.liuqin u:object_r:hal_lineage_accessories_default_exec:s0
+
+# Side-mounted pen charger
+/(vendor|system/vendor)/bin/hw/vendor\.lineage\.pencharger-service\.liuqin u:object_r:hal_pencharger_default_exec:s0
+
+/data/vendor/liuqin-accessories(/.*)? u:object_r:vendor_liuqin_accessories_data_file:s0

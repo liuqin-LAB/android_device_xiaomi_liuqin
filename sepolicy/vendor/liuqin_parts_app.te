@@ -2,4 +2,12 @@
 #
 # SPDX-License-Identifier: Apache-2.0
 
+# Traverse the /sys/class/touch symlink to the virtual touch device.
+# The platform domain rules already permit reading sysfs symlinks.
+allow liuqin_parts_app sysfs:dir { getattr search };
+
+# FileOutputStream also checks the opened file with fstat.
+allow liuqin_parts_app vendor_sysfs_sensors:file { getattr open write };
+
 hal_client_domain(liuqin_parts_app, hal_keyboardnanoapp)
+hal_client_domain(liuqin_parts_app, hal_pencharger)

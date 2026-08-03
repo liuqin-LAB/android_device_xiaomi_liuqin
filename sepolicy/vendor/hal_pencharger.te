@@ -1,0 +1,18 @@
+# Copyright (C) 2026 The LineageOS Project
+#
+# SPDX-License-Identifier: Apache-2.0
+
+type hal_pencharger_default, domain;
+type hal_pencharger_default_exec, exec_type, file_type, vendor_file_type;
+
+hal_attribute(pencharger)
+init_daemon_domain(hal_pencharger_default)
+hal_server_domain(hal_pencharger_default, hal_pencharger)
+
+binder_use(hal_pencharger_default)
+binder_call(hal_pencharger_client, hal_pencharger_server)
+hal_attribute_service(hal_pencharger, hal_pencharger_service)
+
+allow hal_pencharger_default vendor_sysfs_battery_supply:dir search;
+allow hal_pencharger_default vendor_sysfs_pen_charger:file { getattr open read };
+allow hal_pencharger_default vendor_sysfs_pen_chg_mode:file { getattr open write };

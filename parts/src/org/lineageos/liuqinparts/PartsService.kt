@@ -10,19 +10,36 @@ import android.os.Handler
 import android.os.IBinder
 import android.os.Looper
 import lineageos.accessories.AccessoryStatus
+import lineageos.accessories.DataLinkType
 import org.lineageos.liuqinparts.keyboard.KeyboardController
+import org.lineageos.liuqinparts.settings.LegacySettingsMigrator
+import org.lineageos.liuqinparts.stylus.StylusController
+import org.lineageos.liuqinparts.stylus.StylusDeviceListener
 
 class PartsService : Service() {
+    private lateinit var stylus: StylusController
+    private lateinit var stylusDevices: StylusDeviceListener
     private lateinit var accessories: AccessoryObserver
     private lateinit var keyboard: KeyboardController
 
     override fun onCreate() {
         super.onCreate()
+        LegacySettingsMigrator.clear(this)
         val handler = Handler(Looper.getMainLooper())
         keyboard = KeyboardController(this, handler).also { it.start() }
+        stylus = StylusController(this, handler).also { it.start() }
+        stylusDevices = StylusDeviceListener(this, handler)
         accessories = AccessoryObserver(this, handler) { id, info ->
-            if (id == AccessoryObserver.KEYBOARD) {
-                keyboard.onAccessoryStatus(info?.status ?: AccessoryStatus.DISCONNECTED)
+            val status = info?.status ?: AccessoryStatus.DISCONNECTED
+            when (id) {
+                AccessoryObserver.KEYBOARD -> keyboard.onAccessoryStatus(status)
+                AccessoryObserver.PEN -> {
+                    val enabled = status == AccessoryStatus.ENABLED
+                    if (enabled) stylusDevices.start() else stylusDevices.close()
+                    stylus.setPenAddress(
+                        info?.dataLinkInfo?.takeIf { it.type == DataLinkType.BLUETOOTH_LE }?.id
+                    )
+                }
             }
         }.also { it.start() }
     }
@@ -33,6 +50,8 @@ class PartsService : Service() {
 
     override fun onDestroy() {
         accessories.close()
+        stylusDevices.close()
+        stylus.close()
         keyboard.close()
         super.onDestroy()
     }

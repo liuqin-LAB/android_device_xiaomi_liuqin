@@ -9,6 +9,7 @@
 #include <android/binder_process.h>
 
 #include "KeyboardNanoapp.h"
+#include "Pen.h"
 
 using aidl::vendor::lineage::accessories::Accessories;
 using xiaomi::keyboard::Keyboard;
@@ -20,6 +21,7 @@ class LiuqinAccessories final : public Accessories {
   public:
     explicit LiuqinAccessories(const std::shared_ptr<Keyboard>& keyboard) {
         addAccessory(keyboard);
+        addAccessory(ndk::SharedRefBase::make<xiaomi::pen::Pen>());
     }
 };
 

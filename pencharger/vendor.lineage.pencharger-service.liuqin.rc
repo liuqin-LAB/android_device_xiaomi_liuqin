@@ -1,0 +1,10 @@
+# Copyright (C) 2026 The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+
+service vendor.pencharger-aidl /vendor/bin/hw/vendor.lineage.pencharger-service.liuqin
+    class hal
+    interface aidl vendor.lineage.hardware.pencharger.IPenCharger/default
+    # ueventd assigns reverse_chg_mode to system on 5.10.
+    user system
+    group system
+    task_profiles ServiceCapacityLow
