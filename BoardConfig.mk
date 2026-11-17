@@ -27,31 +27,21 @@ BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
 DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += \
     $(DEVICE_PATH)/framework_compatibility_matrix.xml
 
-# Audio
-AUDIO_FEATURE_ENABLED_CIRRUS_CALIBRATION_RESISTANCE := true
-
-# Kernel
-device_second_stage_modules := \
+# Kernel modules
+liuqin_vendor_modules := \
+    ktz8866.ko \
+    nanosic_driver.ko \
     nt36532_touch.ko \
-    nanosic_driver.ko
-
-device_vendor_dlkm_exclusive_modules := \
     ispv3_cam_dev.ko \
     ispv3_mfd_dev.ko
 
-BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD := \
-    $(filter-out $(device_second_stage_modules),$(BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD))
-BOARD_VENDOR_KERNEL_MODULES_LOAD := \
-    $(filter-out $(device_second_stage_modules),$(BOARD_VENDOR_KERNEL_MODULES_LOAD))
-BOOT_KERNEL_MODULES := \
-    $(filter-out $(device_second_stage_modules),$(BOOT_KERNEL_MODULES))
+BOARD_VENDOR_KERNEL_MODULES_LOAD += $(liuqin_vendor_modules)
 
-BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD += $(device_second_stage_modules)
-BOARD_VENDOR_KERNEL_MODULES_LOAD += \
-    $(device_second_stage_modules) \
-    $(device_vendor_dlkm_exclusive_modules)
-
-BOOT_KERNEL_MODULES += $(device_second_stage_modules)
+BOARD_RECOVERY_KERNEL_MODULES_LOAD += \
+    ktz8866.ko \
+    nanosic_driver.ko \
+    nt36532_touch.ko
+RECOVERY_KERNEL_MODULES := $(BOARD_RECOVERY_KERNEL_MODULES_LOAD)
 
 # Properties
 TARGET_ODM_PROP += $(DEVICE_PATH)/properties/odm.prop
