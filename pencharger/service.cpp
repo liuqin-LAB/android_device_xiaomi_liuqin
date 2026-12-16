@@ -22,16 +22,21 @@ namespace {
 using aidl::vendor::lineage::hardware::pencharger::BnPenCharger;
 using ndk::ScopedAStatus;
 
-// The 5.10 pen driver exposes the transmitter under the reverse charging ABI.
-constexpr char kPenHall[] = "/sys/class/qcom-battery/pen_hall3";
-constexpr char kMode[] = "/sys/class/qcom-battery/reverse_chg_mode";
+constexpr char kCapability[] = "/sys/class/qcom-battery/pen_charger_supported";
+constexpr char kMode[] = "/sys/class/qcom-battery/pen_chg_mode";
 
 class PenCharger final : public BnPenCharger {
   public:
     ScopedAStatus setChargingEnabled(bool enabled) override {
-        // Do not turn on reverse charging on a device without the pen transmitter.
-        std::string hall;
-        if (!android::base::ReadFileToString(kPenHall, &hall) || hall.empty()) {
+        std::string capability;
+        if (!android::base::ReadFileToString(kCapability, &capability)) {
+            const int error = errno;
+            if (error == ENOENT || error == ENOTDIR) {
+                return ScopedAStatus::fromExceptionCode(EX_UNSUPPORTED_OPERATION);
+            }
+            return ScopedAStatus::fromServiceSpecificErrorWithMessage(error, kCapability);
+        }
+        if (capability != "1\n" && capability != "1") {
             return ScopedAStatus::fromExceptionCode(EX_UNSUPPORTED_OPERATION);
         }
 

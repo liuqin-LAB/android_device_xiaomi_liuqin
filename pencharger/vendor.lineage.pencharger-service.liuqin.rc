@@ -4,7 +4,8 @@
 service vendor.pencharger-aidl /vendor/bin/hw/vendor.lineage.pencharger-service.liuqin
     class hal
     interface aidl vendor.lineage.hardware.pencharger.IPenCharger/default
-    # ueventd assigns reverse_chg_mode to system on 5.10.
-    user system
-    group system
+    # The kernel creates pen_chg_mode as root:root 0644 on every probe.
+    user root
+    group root
+    capabilities
     task_profiles ServiceCapacityLow

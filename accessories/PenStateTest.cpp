@@ -12,9 +12,9 @@ namespace {
 
 TEST(PenStateTest, OnlyRequestsPairingOncePerAttachment) {
     PenState pen;
-    EXPECT_TRUE(pen.update("4\n", "0abc12345678", "98\n", "0", "1"));
+    EXPECT_TRUE(pen.update("4\n", "0abc12345678", "99\n", "0", "1", true));
     EXPECT_EQ("0A:BC:12:34:56:78", pen.address);
-    EXPECT_EQ(98, pen.level);
+    EXPECT_EQ(100, pen.level);
     EXPECT_FALSE(pen.update("4", "0abc12345678", "99", "0", "1"));
     EXPECT_EQ(99, pen.level);
     EXPECT_FALSE(pen.update("", "", "", "1", "1"));
@@ -53,7 +53,7 @@ TEST(PenStateTest, RestoringLinkDoesNotPairUntilConfirmed) {
     EXPECT_TRUE(pen.address.empty());
     pen.restoreAddress("00:01:02:03:04:05");
     EXPECT_EQ("00:01:02:03:04:05", pen.address);
-    EXPECT_FALSE(pen.update("4", "", "100", "0", "0"));
+    EXPECT_FALSE(pen.update("4", "", "100", "0", "0", true));
     EXPECT_FALSE(pen.canPair());
     EXPECT_EQ(100, pen.level);
     EXPECT_TRUE(pen.update("4", "102030405", "", "0", "0"));

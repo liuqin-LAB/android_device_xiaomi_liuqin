@@ -19,7 +19,7 @@ struct PenState {
 
     void restoreAddress(std::string_view saved);
     bool update(std::string_view state, std::string_view mac, std::string_view soc,
-                std::string_view hall3, std::string_view hall4);
+                std::string_view hall3, std::string_view hall4, bool rawM81Soc = false);
 
     bool canPair() const { return charging && mConfirmed; }
 

@@ -40,9 +40,10 @@ Pen::Pen()
     if (android::base::ReadFileToString(kPenAddress, &saved)) mState.restoreAddress(saved);
 
     // Seed the state before processing queued changes, including a pen docked at boot.
-    const bool request = mState.update(readNode("reverse_chg_state"), readNode("pen_mac"),
+    // The M81 charger adds one to raw pen_soc in uevents, capped at 100.
+    const bool request = mState.update(readNode("pen_chg_state"), readNode("pen_mac"),
                                        readNode("pen_soc"), readNode("pen_hall3"),
-                                       readNode("pen_hall4"));
+                                       readNode("pen_hall4"), true);
     if (request && saved != mState.address) saveAddress(mState.address);
     publishLocked(request);
 }

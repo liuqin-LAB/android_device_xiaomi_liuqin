@@ -64,7 +64,7 @@ void PenState::restoreAddress(std::string_view saved) {
 }
 
 bool PenState::update(std::string_view state, std::string_view mac, std::string_view soc,
-                      std::string_view hall3, std::string_view hall4) {
+                      std::string_view hall3, std::string_view hall4, bool rawM81Soc) {
     const bool wasConfirmed = mConfirmed;
     const auto chargeState = number(state);
     if (chargeState) charging = *chargeState == kCharging;
@@ -84,7 +84,7 @@ bool PenState::update(std::string_view state, std::string_view mac, std::string_
     }
     if (!current.empty()) mConfirmed = true;
     if (auto battery = number(soc); battery && *battery <= 100) {
-        level = *battery;
+        level = *battery + (rawM81Soc && *battery < 100 ? 1 : 0);
     }
 
     return mConfirmed && (!wasConfirmed || replaced);

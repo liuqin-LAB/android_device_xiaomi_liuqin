@@ -4,8 +4,9 @@ genfscon sysfs /devices/virtual/nanodev/nanodev0 u:object_r:vendor_sysfs_nanosic
 genfscon sysfs /devices/virtual/touch/touch_dev/gesture_pen_tap_enabled u:object_r:vendor_sysfs_sensors:s0
 genfscon sysfs /devices/virtual/touch/touch_dev/stylus_connection u:object_r:vendor_sysfs_sensors:s0
 
-genfscon sysfs /class/qcom-battery/reverse_chg_state u:object_r:vendor_sysfs_pen_charger:s0
-genfscon sysfs /class/qcom-battery/reverse_chg_mode u:object_r:vendor_sysfs_pen_chg_mode:s0
+genfscon sysfs /class/qcom-battery/pen_charger_supported u:object_r:vendor_sysfs_pen_charger:s0
+genfscon sysfs /class/qcom-battery/pen_chg_mode u:object_r:vendor_sysfs_pen_chg_mode:s0
+genfscon sysfs /class/qcom-battery/pen_chg_state u:object_r:vendor_sysfs_pen_charger:s0
 genfscon sysfs /class/qcom-battery/pen_mac u:object_r:vendor_sysfs_pen_charger:s0
 genfscon sysfs /class/qcom-battery/pen_soc u:object_r:vendor_sysfs_pen_charger:s0
 genfscon sysfs /class/qcom-battery/pen_hall3 u:object_r:vendor_sysfs_pen_charger:s0
