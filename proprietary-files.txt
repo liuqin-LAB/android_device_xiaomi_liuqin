@@ -674,6 +674,9 @@ product/etc/displayconfig/display_id_4630947200012256898.xml:vendor/etc/displayc
 vendor/etc/display/qdcm_calib_data_xiaomi_m81_36_02_0a_dualdsi_dsc_lcd_video_panel.json
 vendor/etc/display/qdcm_calib_data_xiaomi_m81_42_02_0b_dualdsi_dsc_lcd_video_panel.json
 
+# Face unlock
+product/app/Biometric/Biometric.apk:vendor/etc/faceunlock/resources.zip
+
 # Fingerprint
 vendor/lib64/hw/fingerprint.fpc.so:vendor/lib64/hw/fingerprint.fpc.default.so;FIX_SONAME
 
