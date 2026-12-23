@@ -1,2 +1,5 @@
+# Keyboard backlight
+persist.input.keyboard.backlight_animation.enabled=true
+
 # Xiaomi
 ro.product.mod_device=liuqin
